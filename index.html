@@ -3,76 +3,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aleksandra — AI Creative Producer</title>
+<title>Aleksandra — AI films that sell</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0b0b0a; --fg:#ece8e1; --muted:#8a857c; --line:#26241f; --gold:#c9a96e; }
+  :root { --bg:#0e0e0e; --fg:#f2f2f2; --muted:#8c8c8c; --line:#262626; --lime:#d4ff3a; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; font-weight:300; line-height:1.6; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; font-weight:400; overflow-x:hidden; }
   a { color:inherit; text-decoration:none; }
-  header { display:flex; justify-content:space-between; align-items:center; padding:28px 6vw; font-size:13px; letter-spacing:.18em; text-transform:uppercase; }
-  header nav a { margin-left:32px; color:var(--muted); transition:color .3s; }
-  header nav a:hover { color:var(--fg); }
-  .hero { min-height:82vh; display:flex; flex-direction:column; justify-content:center; padding:0 6vw; }
-  .hero .kicker { color:var(--gold); font-size:12px; letter-spacing:.3em; text-transform:uppercase; margin-bottom:28px; }
-  .hero h1 { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(44px,8vw,112px); line-height:1; }
-  .hero h1 em { font-style:italic; color:var(--gold); }
-  .hero p { max-width:520px; margin-top:32px; color:var(--muted); }
-  section { padding:100px 6vw; border-top:1px solid var(--line); }
-  h2 { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(32px,4vw,52px); margin-bottom:48px; }
-  .reel { aspect-ratio:16/9; background:#141310; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--muted); letter-spacing:.2em; font-size:12px; text-transform:uppercase; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:28px; }
-  .card .thumb { aspect-ratio:4/5; background:#141310; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px; letter-spacing:.2em; text-transform:uppercase; }
-  .card h3 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:26px; margin-top:18px; }
-  .card span { color:var(--muted); font-size:13px; }
-  .services li { list-style:none; display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line); font-size:18px; }
-  .services li span { color:var(--muted); font-size:14px; }
-  .contact a { display:inline-block; margin-right:40px; margin-bottom:16px; font-family:'Cormorant Garamond',serif; font-size:32px; border-bottom:1px solid var(--gold); }
-  footer { padding:40px 6vw; color:var(--muted); font-size:12px; letter-spacing:.15em; text-transform:uppercase; }
+  @media (hover:hover) { body, a, button { cursor:none; } }
+
+  .grain { position:fixed; inset:-50%; pointer-events:none; z-index:50; opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1s steps(6) infinite; }
+  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-4%)} 60%{transform:translate(-4%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+
+  .cursor { position:fixed; top:0; left:0; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:var(--lime);
+    pointer-events:none; z-index:100; mix-blend-mode:difference; transition:width .25s, height .25s, margin .25s; }
+  .cursor.big { width:64px; height:64px; margin:-32px 0 0 -32px; }
+  @media (hover:none) { .cursor { display:none; } }
+
+  header { position:fixed; top:0; left:0; right:0; z-index:40; display:flex; justify-content:space-between; align-items:center;
+    padding:24px 4vw; font-size:12px; letter-spacing:.12em; text-transform:uppercase; mix-blend-mode:difference; }
+  header .logo { font-family:'Archivo Black',sans-serif; font-size:22px; letter-spacing:0; }
+  header nav { display:flex; gap:28px; align-items:center; }
+  header nav a { position:relative; }
+  header nav a::after { content:''; position:absolute; left:0; bottom:-4px; height:1px; width:0; background:var(--lime); transition:width .3s; }
+  header nav a:hover::after { width:100%; }
+  .lang { display:flex; gap:8px; color:var(--muted); }
+  .lang span.on { color:var(--fg); }
+
+  .hero { position:relative; height:100vh; min-height:620px; display:flex; flex-direction:column; justify-content:center; padding:0 4vw; overflow:hidden; }
+  .reel { position:absolute; top:0; left:0; width:300px; height:190px; pointer-events:none; z-index:3; opacity:0; transform:scale(.6);
+    transition:opacity .4s, transform .4s cubic-bezier(.2,.8,.2,1); overflow:hidden; background:#1a1a1a; }
+  .reel.show { opacity:1; transform:scale(1); }
+  .reel .stripes { position:absolute; inset:-40%; background:repeating-linear-gradient(115deg,#1c1c1c 0 26px,#232323 26px 52px); animation:slide 3s linear infinite; }
+  @keyframes slide { to { transform:translateX(104px); } }
+  .reel .label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:10px;
+    font-family:'Archivo Black',sans-serif; font-size:18px; color:var(--lime); letter-spacing:.02em; }
+  .reel .rec { position:absolute; top:10px; left:12px; font-size:10px; letter-spacing:.15em; color:var(--fg); display:flex; align-items:center; gap:6px; }
+  .reel .rec i { width:7px; height:7px; border-radius:50%; background:#ff3b30; animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.2; } }
+
+  .kicker { position:relative; z-index:2; font-size:12px; letter-spacing:.25em; text-transform:uppercase; color:var(--muted); margin-bottom:3vh; display:flex; gap:14px; align-items:center; }
+  .kicker::before { content:''; width:40px; height:1px; background:var(--lime); }
+  h1 { position:relative; z-index:2; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(44px,13.5vw,240px); line-height:.86; letter-spacing:-.03em; user-select:none; }
+  h1 .line { display:block; white-space:nowrap; }
+  h1 .ch { display:inline-block; transform-origin:50% 100%; will-change:transform; transition:color .2s; }
+  h1 .line.accent .ch { color:var(--lime); }
+  h1 .ch.hot { color:var(--lime); }
+  h1 .line.accent .ch.hot { color:var(--fg); }
+  h1 .ch.sp { width:.28em; }
+  .intro { opacity:0; transform:translateY(60%); animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes rise { to { opacity:1; transform:none; } }
+
+  .hero-foot { position:absolute; left:4vw; right:4vw; bottom:96px; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
+  .hero-foot p { max-width:340px; font-size:14px; line-height:1.55; color:var(--muted); }
+  .hero-foot p b { color:var(--fg); font-weight:500; }
+  .cta { display:inline-flex; align-items:center; gap:12px; background:var(--lime); color:#0e0e0e; font-weight:500; font-size:14px;
+    padding:16px 26px; border-radius:999px; transition:transform .3s cubic-bezier(.2,.8,.2,1); will-change:transform; }
+  .cta span { transition:transform .3s; }
+  .cta:hover span { transform:translateX(4px) rotate(-45deg); }
+  .count { font-family:'Archivo Black',sans-serif; font-size:13px; color:var(--muted); text-align:right; }
+  .count b { display:block; font-size:44px; color:var(--fg); font-weight:400; line-height:1; }
+
+  .marquee { position:absolute; left:0; right:0; bottom:0; z-index:2; border-top:1px solid var(--line); padding:18px 0; overflow:hidden; white-space:nowrap; }
+  .marquee .track { display:inline-block; animation:run 28s linear infinite; font-family:'Archivo Black',sans-serif; font-size:20px; text-transform:uppercase; }
+  .marquee .track span { margin:0 22px; }
+  .marquee .track span.dot { color:var(--lime); margin:0; }
+  .marquee:hover .track { animation-play-state:paused; }
+  @keyframes run { to { transform:translateX(-50%); } }
+
+  section { padding:120px 4vw; border-top:1px solid var(--line); }
+  h2 { font-family:'Archivo Black',sans-serif; font-weight:400; font-size:clamp(40px,6vw,88px); line-height:.9; letter-spacing:-.02em; margin-bottom:56px; }
+  h2 em { font-style:normal; color:var(--lime); }
+  .works .row { display:grid; grid-template-columns:60px 1fr auto; gap:20px; align-items:baseline; padding:28px 0; border-bottom:1px solid var(--line); transition:padding .3s, color .3s; }
+  .works .row:hover { padding-left:16px; color:var(--lime); }
+  .works .row .n { color:var(--muted); font-size:13px; }
+  .works .row .t { font-family:'Archivo Black',sans-serif; font-size:clamp(26px,3.6vw,52px); line-height:1; }
+  .works .row .c { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.1em; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2px; }
+  .steps div { background:#151515; padding:32px 26px; min-height:220px; display:flex; flex-direction:column; justify-content:space-between; }
+  .steps b { font-family:'Archivo Black',sans-serif; font-size:48px; color:var(--lime); font-weight:400; }
+  .steps p { font-size:15px; line-height:1.5; color:var(--muted); }
+  .steps p strong { display:block; color:var(--fg); font-weight:500; font-size:18px; margin-bottom:6px; }
+  .contact a.big { display:block; font-family:'Archivo Black',sans-serif; font-size:clamp(40px,8vw,130px); line-height:.95; letter-spacing:-.02em; transition:color .3s; }
+  .contact a.big:hover { color:var(--lime); }
+  .contact .links { display:flex; gap:28px; margin-top:40px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  footer { padding:32px 4vw; display:flex; justify-content:space-between; color:var(--muted); font-size:12px; letter-spacing:.1em; text-transform:uppercase; border-top:1px solid var(--line); }
+
+  @media (max-width:760px) {
+    header nav a:not(.keep) { display:none; }
+    .hero-foot { flex-direction:column; align-items:flex-start; bottom:84px; }
+    .count { display:none; }
+    .reel { display:none; }
+    .works .row { grid-template-columns:36px 1fr; }
+    .works .row .c { grid-column:2; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .grain, .marquee .track, .reel .stripes { animation:none; }
+    .intro { animation:none; opacity:1; transform:none; }
+  }
 </style>
 </head>
 <body>
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+
 <header>
-  <a href="#">Aleksandra</a>
-  <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <a href="#" class="logo">A.</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#contact" class="keep">Contact</a>
+    <div class="lang"><span class="on">EN</span><span>TR</span><span>RU</span></div>
+  </nav>
 </header>
 
-<div class="hero">
+<main>
+<section class="hero" id="hero" style="border-top:0;padding-top:0;padding-bottom:0;">
+  <div class="reel" id="reel">
+    <div class="stripes"></div>
+    <div class="rec"><i></i>SHOWREEL 2026</div>
+    <div class="label">PLAY REEL ▶</div>
+  </div>
+
   <div class="kicker">AI Creative Producer · Antalya</div>
-  <h1>Commercial films,<br><em>made with AI.</em></h1>
-  <p>Concept, storyboard, generation and edit — premium advertising for jewelry, beauty and lifestyle brands.</p>
-</div>
+  <h1 id="title">
+    <span class="line">AI FILMS</span>
+    <span class="line accent">THAT SELL.</span>
+  </h1>
 
-<section>
-  <h2>Showreel</h2>
-  <div class="reel">Showreel — coming soon</div>
-</section>
+  <div class="hero-foot">
+    <p><b>TV-level commercials made with AI.</b> Concept, storyboard, generation and edit — for jewelry, beauty and lifestyle brands.</p>
+    <a href="#contact" class="cta" id="cta">Start a project <span>→</span></a>
+    <div class="count"><b>(06)</b>selected projects</div>
+  </div>
 
-<section id="work">
-  <h2>Selected work</h2>
-  <div class="grid">
-    <div class="card"><div class="thumb">Coming soon</div><h3>LUMA Fine Jewelry</h3><span>Spec commercial · 20s</span></div>
-    <div class="card"><div class="thumb">Coming soon</div><h3>Snow Sea</h3><span>Cosmetics · Brand film</span></div>
-    <div class="card"><div class="thumb">Coming soon</div><h3>Jardin</h3><span>Art film</span></div>
+  <div class="marquee">
+    <div class="track" id="track">
+      <span>TV commercials</span><span class="dot">✦</span>
+      <span>Jewelry</span><span class="dot">✦</span>
+      <span>Beauty</span><span class="dot">✦</span>
+      <span>Food</span><span class="dot">✦</span>
+      <span>Events</span><span class="dot">✦</span>
+      <span>Product visuals</span><span class="dot">✦</span>
+    </div>
   </div>
 </section>
 
-<section id="services" class="services">
-  <h2>Services</h2>
-  <ul>
-    <li>AI commercial production <span>15–60s</span></li>
-    <li>Concept &amp; storyboard <span>Script, shot list</span></li>
-    <li>Product visuals <span>Hyperreal stills</span></li>
-    <li>Social content <span>Reels, campaigns</span></li>
-  </ul>
+<section class="works" id="work">
+  <h2>Selected<br><em>work</em></h2>
+  <a href="#" class="row"><span class="n">01</span><span class="t">LUMA Fine Jewelry</span><span class="c">Spec commercial · soon</span></a>
+  <a href="#" class="row"><span class="n">02</span><span class="t">Snow Sea</span><span class="c">Cosmetics · Brand film</span></a>
+  <a href="#" class="row"><span class="n">03</span><span class="t">SET Sport Events Tour</span><span class="c">Events · Campaign</span></a>
+  <a href="#" class="row"><span class="n">04</span><span class="t">Jardin</span><span class="c">Art film</span></a>
 </section>
 
-<section id="contact" class="contact">
-  <h2>Let's make something</h2>
-  <a href="#">Telegram</a><a href="#">Instagram</a><a href="#">Email</a>
+<section id="process">
+  <h2>How it<br><em>works</em></h2>
+  <div class="steps">
+    <div><b>01</b><p><strong>Brief</strong>Your product, audience and goal.</p></div>
+    <div><b>02</b><p><strong>Concept &amp; storyboard</strong>Idea, script and shot list you approve.</p></div>
+    <div><b>03</b><p><strong>Generation</strong>Hyperreal frames and motion, no plastic look.</p></div>
+    <div><b>04</b><p><strong>Edit &amp; delivery</strong>Sound, grade and formats for TV and social.</p></div>
+  </div>
 </section>
 
-<footer>© 2026 Aleksandra</footer>
+<section class="contact" id="contact">
+  <h2>Let's make<br><em>something.</em></h2>
+  <a href="#" class="big">hello@aleksandra →</a>
+  <div class="links"><a href="#">Telegram</a><a href="#">WhatsApp</a><a href="#">Instagram</a></div>
+</section>
+</main>
+
+<footer><span>© 2026 Aleksandra</span><span>EN · TR · RU</span></footer>
+
+<script>
+(function () {
+  const finePointer = matchMedia('(hover:hover)').matches;
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // split headline into letters
+  const title = document.getElementById('title');
+  let delay = 0;
+  title.querySelectorAll('.line').forEach(line => {
+    const text = line.textContent;
+    line.textContent = '';
+    for (const c of text) {
+      const s = document.createElement('span');
+      s.className = 'ch intro' + (c === ' ' ? ' sp' : '');
+      s.textContent = c === ' ' ? '\u00a0' : c;
+      s.style.animationDelay = (delay += 0.04) + 's';
+      line.appendChild(s);
+    }
+  });
+  const letters = [...title.querySelectorAll('.ch')];
+  setTimeout(() => letters.forEach(l => { l.classList.remove('intro'); l.style.opacity = 1; }), delay * 1000 + 950);
+
+  // duplicate marquee for seamless loop
+  const track = document.getElementById('track');
+  track.innerHTML += track.innerHTML;
+
+  if (reduced) return;
+  if (!finePointer) {
+    let tx = -999, ty = -999;
+    const upd = e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; };
+    addEventListener('touchstart', upd, {passive:true});
+    addEventListener('touchmove', upd, {passive:true});
+    addEventListener('touchend', () => { tx = ty = -999; });
+    (function tick(){ for (const l of letters) { const r = l.getBoundingClientRect(); const dx = tx-(r.left+r.width/2), dy = ty-(r.top+r.height/2); const f = Math.max(0, 1-Math.hypot(dx,dy)/140); l.style.transform = f>0 ? `translateY(${-f*12}px) scaleY(${1+f*0.35})` : ''; l.classList.toggle('hot', f>0.55); } requestAnimationFrame(tick); })();
+    return;
+  }
+
+  const cursor = document.getElementById('cursor');
+  const reel = document.getElementById('reel');
+  const hero = document.getElementById('hero');
+  const cta = document.getElementById('cta');
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  hero.addEventListener('mouseenter', () => reel.classList.add('show'));
+  hero.addEventListener('mouseleave', () => reel.classList.remove('show'));
+  document.querySelectorAll('a, .row').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('big'); reel.classList.remove('show'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('big'); if (hero.matches(':hover')) reel.classList.add('show'); });
+  });
+
+  // magnetic CTA
+  cta.addEventListener('mousemove', e => {
+    const r = cta.getBoundingClientRect();
+    cta.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.3}px, ${(e.clientY - r.top - r.height / 2) * 0.4}px)`;
+  });
+  cta.addEventListener('mouseleave', () => { cta.style.transform = ''; });
+
+  function frame() {
+    cursor.style.transform = `translate(${mx}px, ${my}px)`;
+    rx += (mx - rx) * 0.09; ry += (my - ry) * 0.09;
+    reel.style.left = (rx - 150) + 'px';
+    reel.style.top = (ry - 95 + scrollY) + 'px';
+
+    for (const l of letters) {
+      const r = l.getBoundingClientRect();
+      const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+      const f = Math.max(0, 1 - Math.hypot(dx, dy) / 260);
+      l.style.transform = f > 0 ? `translateY(${-f * 18}px) scaleY(${1 + f * 0.35}) skewX(${-dx / 260 * f * 12}deg)` : '';
+      l.classList.toggle('hot', f > 0.55);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
