@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aleksandra — AI Creative Producer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0b0a; --fg:#ece8e1; --muted:#8a857c; --line:#26241f; --gold:#c9a96e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; font-weight:300; line-height:1.6; }
+  a { color:inherit; text-decoration:none; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:28px 6vw; font-size:13px; letter-spacing:.18em; text-transform:uppercase; }
+  header nav a { margin-left:32px; color:var(--muted); transition:color .3s; }
+  header nav a:hover { color:var(--fg); }
+  .hero { min-height:82vh; display:flex; flex-direction:column; justify-content:center; padding:0 6vw; }
+  .hero .kicker { color:var(--gold); font-size:12px; letter-spacing:.3em; text-transform:uppercase; margin-bottom:28px; }
+  .hero h1 { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(44px,8vw,112px); line-height:1; }
+  .hero h1 em { font-style:italic; color:var(--gold); }
+  .hero p { max-width:520px; margin-top:32px; color:var(--muted); }
+  section { padding:100px 6vw; border-top:1px solid var(--line); }
+  h2 { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(32px,4vw,52px); margin-bottom:48px; }
+  .reel { aspect-ratio:16/9; background:#141310; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--muted); letter-spacing:.2em; font-size:12px; text-transform:uppercase; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:28px; }
+  .card .thumb { aspect-ratio:4/5; background:#141310; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px; letter-spacing:.2em; text-transform:uppercase; }
+  .card h3 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:26px; margin-top:18px; }
+  .card span { color:var(--muted); font-size:13px; }
+  .services li { list-style:none; display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line); font-size:18px; }
+  .services li span { color:var(--muted); font-size:14px; }
+  .contact a { display:inline-block; margin-right:40px; margin-bottom:16px; font-family:'Cormorant Garamond',serif; font-size:32px; border-bottom:1px solid var(--gold); }
+  footer { padding:40px 6vw; color:var(--muted); font-size:12px; letter-spacing:.15em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<header>
+  <a href="#">Aleksandra</a>
+  <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="hero">
+  <div class="kicker">AI Creative Producer · Antalya</div>
+  <h1>Commercial films,<br><em>made with AI.</em></h1>
+  <p>Concept, storyboard, generation and edit — premium advertising for jewelry, beauty and lifestyle brands.</p>
+</div>
+
+<section>
+  <h2>Showreel</h2>
+  <div class="reel">Showreel — coming soon</div>
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="grid">
+    <div class="card"><div class="thumb">Coming soon</div><h3>LUMA Fine Jewelry</h3><span>Spec commercial · 20s</span></div>
+    <div class="card"><div class="thumb">Coming soon</div><h3>Snow Sea</h3><span>Cosmetics · Brand film</span></div>
+    <div class="card"><div class="thumb">Coming soon</div><h3>Jardin</h3><span>Art film</span></div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <h2>Services</h2>
+  <ul>
+    <li>AI commercial production <span>15–60s</span></li>
+    <li>Concept &amp; storyboard <span>Script, shot list</span></li>
+    <li>Product visuals <span>Hyperreal stills</span></li>
+    <li>Social content <span>Reels, campaigns</span></li>
+  </ul>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Let's make something</h2>
+  <a href="#">Telegram</a><a href="#">Instagram</a><a href="#">Email</a>
+</section>
+
+<footer>© 2026 Aleksandra</footer>
+</body>
+</html>
